@@ -1,0 +1,38 @@
+{
+  "name": "vscode-extension-template",
+  "displayName": "VS Code Extension Template",
+  "description": "A desktop VS Code extension template built with Bun, TypeScript, and Vite.",
+  "version": "0.1.0",
+  "publisher": "local-template",
+  "type": "module",
+  "packageManager": "bun@1.3.6",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": ["Other"],
+  "main": "./dist/extension.cjs",
+  "files": ["dist/extension.cjs", "dist/extension.cjs.map"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode-extension-template.helloWorld",
+        "title": "Hello World",
+        "category": "Extension Template"
+      }
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bun run typecheck && vite build",
+    "watch": "vite build --watch",
+    "vscode:prepublish": "bun run build",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license --out extension.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.100.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
